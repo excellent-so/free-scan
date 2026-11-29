@@ -75,14 +75,14 @@ The report masks emails and keys in its examples. It loads nothing from the netw
 share card for Save video and Save image, on your Mac. The share card at the top holds only counts, agent names and
 dates. The rest of the page is for you, and it names sites, projects and log files.
 
-The report follows Excellent for Mac's look. It ranks what it found in three tiers: Fix now, Review and Good to know.
-Each finding says what happened, what you can do yourself, and what Excellent for Mac does about it, with a Download
+The report follows the Excellent Mac app's look. It ranks what it found in three tiers: Fix now, Review and Good to know.
+Each finding says what happened, what you can do yourself, and what Excellent does about it, with a Download
 Excellent link.
 
 The report page loads locally. Its share buttons work as follows. Save video and Save image save the card as a file; Copy
 share link copies an excellent.so/r link that carries only the card's numbers and which agents ran; Post on X opens
 x.com with the card's lines and that link. The page also links to excellent.so/scan ("Run yours free") and to "Get
-Excellent for Mac". The excellent.so links carry `utm_` tags.
+Excellent". The excellent.so links carry `utm_` tags.
 
 ## What it sends
 
@@ -165,8 +165,8 @@ can differ a little from the app's.
 
 ## Excellent
 
-The free scan is made by [Excellent](https://excellent.so). [Excellent for Mac](https://excellent.so/download), an app
-for Macs with Apple silicon and macOS 14 or later, runs these checks too, and scanning with it is free.
+The free scan is made by [Excellent](https://excellent.so). Excellent runs as a Mac app and as a command-line program on Linux servers; Windows comes next. [The Mac
+app](https://excellent.so/download) (Apple silicon, macOS 14 or later) runs these checks too, and scanning with it is free.
 
 Help: help@excellent.so
 

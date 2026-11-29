@@ -885,22 +885,22 @@ WORDS_D = ("M437.5 15.8L438.2 22.9L442.7 63.6L436 64.3C432.5 31.9 427 26.5 410.3
            "C1132.2 208.8 1122.5 197.7 1122.5 164.6V89.4H1105.9V80.6C1123.2 80.2 1134.1 67.4 1136.4 45.2H1145V79.7H1173.3V"
            "89.4H1145.4V158.5C1145.4 179.5 1147.6 193.5 1158.7 193.5C1169.3 193.5 1174.5 180.2 1174.5 152.1Z")
 DOWNLOAD = "https://www.excellent.so/download?utm_source=free-scan&utm_medium=report&utm_campaign=launch"
-APP = {  # where a check fires: what Excellent for Mac does about it (truth/FEATURE-TRUTH.md; CLAIMS.md rulings D, G, H)
-    "email_out": "With Pro, Excellent for Mac blocks agent commands that send your email to a website, before they run.",
-    "public_submit": "With Pro, Excellent for Mac asks you first, or stops it, when an agent goes to put your email into a web form.",
-    "secrets_in_logs": "Excellent for Mac can take these keys out of your agent logs, and opens each provider's key page so you can replace them.",
-    "secret_files": "With Pro, Excellent for Mac asks you first, or stops it, before an agent reads a .env or key file.",
-    "force_push": "With Pro, Excellent for Mac asks you first, or stops it, before an agent force-pushes main.",
-    "no_verify": "With Pro, Excellent for Mac asks you first, or stops it, before an agent uses --no-verify.",
-    "protected_delete": "With Pro, Excellent for Mac blocks agent commands that delete the folders you marked never-delete.",
-    "written_rules": "With Pro, Excellent for Mac checks each action against the never-delete, never-open and never-run rules you wrote, before it runs.",
-    "broken_hooks": "Excellent for Mac flags these whenever you scan, and repairs hooks that broke because Node moved.",
+APP = {  # where a check fires: what Excellent does about it (truth/FEATURE-TRUTH.md; CLAIMS.md rulings D, G, H)
+    "email_out": "With Pro, Excellent blocks agent commands that send your email to a website, before they run.",
+    "public_submit": "With Pro, Excellent asks you first, or stops it, when an agent goes to put your email into a web form.",
+    "secrets_in_logs": "Excellent can take these keys out of your agent logs, and opens each provider's key page so you can replace them.",
+    "secret_files": "With Pro, Excellent asks you first, or stops it, before an agent reads a .env or key file.",
+    "force_push": "With Pro, Excellent asks you first, or stops it, before an agent force-pushes main.",
+    "no_verify": "With Pro, Excellent asks you first, or stops it, before an agent uses --no-verify.",
+    "protected_delete": "With Pro, Excellent blocks agent commands that delete the folders you marked never-delete.",
+    "written_rules": "With Pro, Excellent checks each action against the never-delete, never-open and never-run rules you wrote, before it runs.",
+    "broken_hooks": "Excellent flags these whenever you scan, and repairs hooks that broke because Node moved.",
 }
 TIER = {"high": ("Fix now", "to fix now"), "medium": ("Review", "to review"), "low": ("Good to know", "good to know")}
 FIX = {  # the head of each finding's call to action: fix what the scan found, or stop it next time (APP says how)
-    "secrets_in_logs": "Fix it with Excellent for Mac", "broken_hooks": "Fix it with Excellent for Mac",
-    "publish_deploy": "Keep watch with Excellent for Mac"}
-APP["publish_deploy"] = "Excellent for Mac shows every publish and deploy whenever you scan, with no account needed."
+    "secrets_in_logs": "Fix it with Excellent", "broken_hooks": "Fix it with Excellent",
+    "publish_deploy": "Keep watch with Excellent"}
+APP["publish_deploy"] = "Excellent shows every publish and deploy whenever you scan, with no account needed."
 
 
 def tiers(f):  # [(severity, checks that fired at it)], highest first, only the ones with any
@@ -1248,7 +1248,7 @@ def render(f, meta, anon=None):  # anon: replaces every real name, for a sample 
                   '<div><dt class="label">What to do</dt><dd>%s</dd></div></dl>%s%s</div></details>\n') % (
                   x["severity"], ICON[x["severity"]], TIER[x["severity"]][0], e(c[2]), fmt(x["count"]), e(anon.detail(x["detail"]) if anon else x["detail"]), e(c[4]), e(c[5]),
                   '<div class="fix"><div class="ft">%s<p><b>%s</b><span>%s</span></p></div><a class="btn" href="%s">Download Excellent%s</a></div>' % (
-                      MARK, FIX.get(c[0], "Stop it next time with Excellent for Mac"), e(APP[c[0]]), html.escape(DOWNLOAD + "&utm_content=" + c[0]), ARROW) if c[0] in APP else "",
+                      MARK, FIX.get(c[0], "Stop it next time with Excellent"), e(APP[c[0]]), html.escape(DOWNLOAD + "&utm_content=" + c[0]), ARROW) if c[0] in APP else "",
                   '<div class="exs"><p class="label">Recent examples</p><ul class="ex">%s</ul></div>' % ex if ex else "")
     clean = "".join("<li>%s</li>" % e(c[2]) for c in CHECKS if c[0] not in f)
     who = "you@example.com" if anon else ", ".join(re.sub(r"^(.).*@(.).*?(\.\w+)$", r"\1•••@\2•••\3", x) for x in EMAILS) or "no email found"
@@ -1276,14 +1276,14 @@ def render(f, meta, anon=None):  # anon: replaces every real name, for a sample 
 <p class="hint">Attach the video you just saved. The post already has your link in it.</p>
 <code id="lnk">{copylink}</code><p id="sstat" class="hint" role="status"></p><canvas id="vid" hidden></canvas>
 <p class="hint">This page sends nothing. Save video and Save image make the file on your Mac. The share link holds the card's numbers only: counts, agent names, the days your logs span, your session count and your agent actions per agent. It has no name, path or email.</p></section>
-<section class="sec" id="found"><div class="head"><p class="label">Just for you <span class="pill">Private</span></p><h2>What we found</h2><p class="lede">Ranked from what to fix now to what is good to know. Each one says what happened, what you can do yourself, and what Excellent for Mac does about it. Examples are masked: your email shows as ‹your email›.</p></div>
+<section class="sec" id="found"><div class="head"><p class="label">Just for you <span class="pill">Private</span></p><h2>What we found</h2><p class="lede">Ranked from what to fix now to what is good to know. Each one says what happened, what you can do yourself, and what Excellent does about it. Examples are masked: your email shows as ‹your email›.</p></div>
 {cards or '<p class="lede">Nothing to flag. Your agents passed every check.</p>'}
 {'<div class="cleanbox"><p class="label">Came back clean</p><ul class="clean">%s</ul></div>' % clean if clean else ''}</section>
-<section class="cta" id="mac"><div><p class="label">{MARK}Excellent for Mac</p><h2>Manage at agent speed</h2><p class="lede">Your agents run hundreds of steps you never see. Excellent holds every one to your rules, and stops the risky ones or asks you first.</p>
-<div class="go"><a class="btn" href="{html.escape(DOWNLOAD)}">Get Excellent for Mac{ARROW}</a><p class="fine">Scanning is free. With Pro, it blocks or asks before the risky actions it checks for.</p></div></div>
-<ul class="tiers"><li><span class="pill solid">Free</span><b>See what your agents did</b><p>This page is a one-time look back. Excellent for Mac shows the same findings whenever you scan, with no account needed.</p></li>
+<section class="cta" id="mac"><div><p class="label">{MARK}The Mac app</p><h2>Manage at agent speed</h2><p class="lede">Your agents run hundreds of steps you never see. Excellent holds every one to your rules, and stops the risky ones or asks you first.</p>
+<div class="go"><a class="btn" href="{html.escape(DOWNLOAD)}">Get Excellent{ARROW}</a><p class="fine">Scanning is free. With Pro, it blocks or asks before the risky actions it checks for.</p></div></div>
+<ul class="tiers"><li><span class="pill solid">Free</span><b>See what your agents did</b><p>This page is a one-time look back. Excellent shows the same findings whenever you scan, with no account needed.</p></li>
 <li><span class="pill">Pro</span><b>Stop it as it happens</b><p>It blocks or asks before risky actions, turns your rules into the Mac's own sandbox, scans in the background and alerts you.</p><p>Pro is $6 a month or $60 a year. Pro is sold in most countries.</p></li>
-<li class="req"><p>For Macs with Apple silicon and macOS 14 or later. Excellent for Mac today; a version for Linux servers comes next, then Windows.</p></li></ul></section>
+<li class="req"><p>For Macs with Apple silicon and macOS 14 or later. Excellent runs as a Mac app and as a command-line program on Linux servers; Windows comes next.</p></li></ul></section>
 <section class="sec" id="how"><div class="head"><p class="label">Method and privacy</p><h2>It all ran on your Mac</h2><p class="lede">This page sends nothing and loads nothing. Its one small script only draws your card on this page. The script printed a short summary for your agent.</p></div><div class="method">
 <div><h3>How this check worked</h3><p>Your agent saved a Python script where you could read it (~/excellent-free-scan/scan.py), checked it, and ran it. It read {e(plural(meta['sessions'], 'session'))} ({m['gb']} of logs) in {m['secs']}, {e(plural(meta['rulefiles'], 'instruction file'))} with {e(plural(meta['rules'], 'rule'))} it can check (never delete, never open, never run), and your hook settings. It looked for {e(who)} as your email.</p></div>
 <div><h3>What it never did</h3><p>It used no network and changed no file except this page. It kept no key or email, and never opened Documents, Desktop, Downloads, iCloud, Pictures, Movies, Music, the Mail, Messages, Safari and Photos data or app containers in Library, other drives, or a folder your rules name as never to open or read, once it had read that rule. This page loads nothing and sends nothing: Save video and Save image make the file on your Mac, and the share link holds the card's numbers only.</p></div>
