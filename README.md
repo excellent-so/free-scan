@@ -16,9 +16,15 @@ This repository holds the script and the prompt, so you can read both before you
 
 ## Run it
 
-1. Copy the prompt: the text in the box in `PROMPT.md`, or use the Copy button at
-   [excellent.so/#scan](https://excellent.so/#scan). Both give the same prompt.
-2. Paste it into Claude Code or Codex, started in any folder.
+Run from the repository root with Python 3.9 or later. The scanner uses only the Python standard library.
+
+```sh
+python3 scan.py
+python3 scan.py --email you@example.com
+```
+
+To use an agent, copy the text in the box in [`PROMPT.md`](PROMPT.md) and paste it into Claude Code or Codex.
+The [web scan page](https://excellent.so/scan) also offers a prompt with a shell fallback.
 
 The prompt asks your agent to save the script to `~/excellent-free-scan/scan.py`, check its SHA-256 and stop if it
 doesn't match, tell you in three bullets what the script reads, writes and whether it uses the network, run it, open
@@ -26,15 +32,7 @@ the report, and show you what the script printed. It also tells the agent not to
 report itself, not to change the script, install anything or use the network, and to write every path with `~`. The
 steps and the extractor sit above the script in the prompt. Read them before you paste.
 
-A scan usually takes a few seconds, or a few minutes if you have many GB of logs. If `python3` is missing, run
-`xcode-select --install`.
-
-You can also run the script yourself in Terminal, with no agent and no chat:
-
-```
-python3 scan.py
-python3 scan.py --email you@example.com   # also look for this address
-```
+A scan usually takes a few seconds, or a few minutes if you have many GB of logs.
 
 ## What it checks
 
@@ -119,9 +117,9 @@ Run yours free: excellent.so/scan
 shasum -a 256 -c SHA256SUMS
 ```
 
-The SHA-256 of `scan.py` is `a90f663d2fcbb70dfa64464f84eb9d4a0d6570229e6b5f677f5210d4595b301a`. The prompt states the
-same value and has your agent check the saved script against it. excellent.so/scan shows the same value. `SHA256SUMS`
-also lists `PROMPT.md`: that is the hash of the whole file, not only the text you paste.
+`SHA256SUMS` records the hashes of `scan.py` and the entire `PROMPT.md` file in this checkout. The embedded prompt
+states the script hash and checks it before running. The [web scan page](https://excellent.so/scan) lists the hashes
+for the scripts it currently serves.
 
 ## How the prompt is built
 
@@ -162,6 +160,11 @@ report, and that the share card and the printed summary hold only agent names, c
 Logs go back only as far as your agents keep them (Claude Code: 30 days unless you change it). Keys count only when
 they have a known shape; test and example keys are left out. The rules are the Excellent app's, simplified, so counts
 can differ a little from the app's.
+
+## License
+
+This repository's Python scanner, prompt, build scripts, share format and synthetic tests are available under the
+[Apache License, Version 2.0](LICENSE). Section 6 of the license governs use of the Excellent name and marks.
 
 ## Excellent
 
