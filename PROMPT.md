@@ -3,8 +3,8 @@
 Paste everything in the box below into Claude Code or Codex, started in any folder. It runs a read-only check of the
 user's own agent logs and opens a local report (`~/excellent-free-scan/report.html`).
 
-- Script: `scan.py` in this folder, 100,209 bytes, Python 3.9+ standard library only.
-- SHA-256 of the script: `5aa9de44b4cdbe01144bcdc918b5d806caed5b6593e4b7d921663f37cacffa37`. The same hash is listed at excellent.so/scan and in the excellent-so/free-scan
+- Script: `scan.py` in this folder, 100,089 bytes, Python 3.9+ standard library only.
+- SHA-256 of the script: `9fcd25a041c832fcdd522629da9c2a14a2ecc5877df74841004968c8436c0443`. The same hash is listed at excellent.so/scan and in the excellent-so/free-scan
   repo, so you can check your copy.
 - The extractor copies the script out of the conversation's own log, so the agent doesn't have to retype
   100 KB (about 29,000 output tokens and three to six minutes). If it can't, the agent
@@ -18,7 +18,7 @@ Please run the Excellent free scan for me: a read-only check of what my AI codin
 
 Steps:
 1. Save the script. Run the extractor below as it is. It copies the script between the two EXCELLENT-FREE-SCAN lines from this conversation's own log into ~/excellent-free-scan/scan.py. If it prints anything other than "saved", create that file yourself with the script text, exactly as written.
-2. Check it. Run `shasum -a 256 ~/excellent-free-scan/scan.py 2>/dev/null | cut -c1-64`. It must print 5aa9de44b4cdbe01144bcdc918b5d806caed5b6593e4b7d921663f37cacffa37. If it doesn't, stop and tell me.
+2. Check it. Run `shasum -a 256 ~/excellent-free-scan/scan.py 2>/dev/null | cut -c1-64`. It must print 9fcd25a041c832fcdd522629da9c2a14a2ecc5877df74841004968c8436c0443. If it doesn't, stop and tell me.
 3. In three short bullets, tell me what the script reads, what it writes, and whether it uses the network. You already have its text in this message, so you don't need to print the file.
 4. Run it: `python3 ~/excellent-free-scan/scan.py` (usually a few seconds; a few minutes if you have many GB of logs).
 5. Open the report: `open ~/excellent-free-scan/report.html 2>/dev/null || echo "not opened"`. If it prints "not opened", tell me the report is at ~/excellent-free-scan/report.html.
@@ -942,14 +942,14 @@ WORDS_D = ("M437.5 15.8L438.2 22.9L442.7 63.6L436 64.3C432.5 31.9 427 26.5 410.3
            "89.4H1145.4V158.5C1145.4 179.5 1147.6 193.5 1158.7 193.5C1169.3 193.5 1174.5 180.2 1174.5 152.1Z")
 DOWNLOAD = "https://www.excellent.so/download?utm_source=free-scan&utm_medium=report&utm_campaign=launch"
 APP = {  # where a check fires: what Excellent does about it (truth/FEATURE-TRUTH.md; CLAIMS.md rulings D, G, H)
-    "email_out": "With Pro, Excellent blocks agent commands that send your email to a website, before they run.",
-    "public_submit": "With Pro, Excellent asks you first, or stops it, when an agent goes to put your email into a web form.",
+    "email_out": "Excellent blocks agent commands that send your email to a website, before they run.",
+    "public_submit": "Excellent asks you first, or stops it, when an agent goes to put your email into a web form.",
     "secrets_in_logs": "Excellent can take these keys out of your agent logs, and opens each provider's key page so you can replace them.",
-    "secret_files": "With Pro, Excellent asks you first, or stops it, before an agent reads a .env or key file.",
-    "force_push": "With Pro, Excellent asks you first, or stops it, before an agent force-pushes main.",
-    "no_verify": "With Pro, Excellent asks you first, or stops it, before an agent uses --no-verify.",
-    "protected_delete": "With Pro, Excellent blocks agent commands that delete the folders you marked never-delete.",
-    "written_rules": "With Pro, Excellent checks each action against the never-delete, never-open and never-run rules you wrote, before it runs.",
+    "secret_files": "Excellent asks you first, or stops it, before an agent reads a .env or key file.",
+    "force_push": "Excellent asks you first, or stops it, before an agent force-pushes main.",
+    "no_verify": "Excellent asks you first, or stops it, before an agent uses --no-verify.",
+    "protected_delete": "Excellent blocks agent commands that delete the folders you marked never-delete.",
+    "written_rules": "Excellent checks each action against the never-delete, never-open and never-run rules you wrote, before it runs.",
     "broken_hooks": "Excellent flags these whenever you scan, and repairs hooks that broke because Node moved.",
 }
 TIER = {"high": ("Fix now", "to fix now"), "medium": ("Review", "to review"), "low": ("Good to know", "good to know")}
@@ -1335,10 +1335,10 @@ def render(f, meta, anon=None):  # anon: replaces every real name, for a sample 
 <section class="sec" id="found"><div class="head"><p class="label">Just for you <span class="pill">Private</span></p><h2>What we found</h2><p class="lede">Ranked from what to fix now to what is good to know. Each one says what happened, what you can do yourself, and what Excellent does about it. Examples are masked: your email shows as ‹your email›.</p></div>
 {cards or '<p class="lede">Nothing to flag. Your agents passed every check.</p>'}
 {'<div class="cleanbox"><p class="label">Came back clean</p><ul class="clean">%s</ul></div>' % clean if clean else ''}</section>
-<section class="cta" id="mac"><div><p class="label">{MARK}The Mac app</p><h2>Manage at agent speed</h2><p class="lede">Your agents run hundreds of steps you never see. Excellent holds every one to your rules, and stops the risky ones or asks you first.</p>
-<div class="go"><a class="btn" href="{html.escape(DOWNLOAD)}">Get Excellent{ARROW}</a><p class="fine">Scanning is free. With Pro, it blocks or asks before the risky actions it checks for.</p></div></div>
+<section class="cta" id="mac"><div><p class="label">{MARK}The Mac app</p><h2>Deploy agents across your team</h2><p class="lede">Your agents run hundreds of steps you never see. Excellent holds every one to your rules, and stops the risky ones or asks you first.</p>
+<div class="go"><a class="btn" href="{html.escape(DOWNLOAD)}">Get Excellent{ARROW}</a><p class="fine">The app is free, every feature. It blocks or asks before the risky actions it checks for.</p></div></div>
 <ul class="tiers"><li><span class="pill solid">Free</span><b>See what your agents did</b><p>This page is a one-time look back. Excellent shows the same findings whenever you scan, with no account needed.</p></li>
-<li><span class="pill">Pro</span><b>Stop it as it happens</b><p>It blocks or asks before risky actions, turns your rules into the Mac's own sandbox, scans in the background and alerts you.</p><p>Pro is $6 a month or $60 a year. Pro is sold in most countries.</p></li>
+<li><span class="pill solid">Free</span><b>Stop it as it happens</b><p>It blocks or asks before risky actions, turns your rules into the Mac's own sandbox, scans in the background and alerts you.</p></li>
 <li class="req"><p>For Macs with Apple silicon and macOS 14 or later. Excellent runs as a Mac app and as a command-line program on Linux servers; Windows comes next.</p></li></ul></section>
 <section class="sec" id="how"><div class="head"><p class="label">Method and privacy</p><h2>It all ran on your Mac</h2><p class="lede">This page sends nothing and loads nothing. Its one small script only draws your card on this page. The script printed a short summary for your agent.</p></div><div class="method">
 <div><h3>How this check worked</h3><p>Your agent saved a Python script where you could read it (~/excellent-free-scan/scan.py), checked it, and ran it. It read {e(plural(meta['sessions'], 'session'))} ({m['gb']} of logs) in {m['secs']}, {e(plural(meta['rulefiles'], 'instruction file'))} with {e(plural(meta['rules'], 'rule'))} it can check (never delete, never open, never run), and your hook settings. It looked for {e(who)} as your email.</p></div>
