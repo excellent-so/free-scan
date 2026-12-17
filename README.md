@@ -102,7 +102,7 @@ Excellent free scan · Claude Code + Codex + Grok Build · Nov 10 – Nov 16 · 
   Your email in form or request inputs            0
   API keys are sitting in your agent logs        2
   Agents opened keys and secrets files           1
-  Agents force-pushed                            2
+  History was overwritten                        2
   Safety checks were skipped                     1
   Never-delete folders were touched              1
   Things were published or deployed              0

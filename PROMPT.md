@@ -3,8 +3,8 @@
 Paste everything in the box below into Claude Code or Codex, started in any folder. It runs a read-only check of the
 user's own agent logs and opens a local report (`~/excellent-free-scan/report.html`).
 
-- Script: `scan.py` in this folder, 100,205 bytes, Python 3.9+ standard library only.
-- SHA-256 of the script: `b888e853cf9de1bb4f645a7175b20380729f5a3ff51b64f0fce9cfc6178b52ff`. The same hash is listed at excellent.so/scan and in the excellent-so/free-scan
+- Script: `scan.py` in this folder, 100,209 bytes, Python 3.9+ standard library only.
+- SHA-256 of the script: `5aa9de44b4cdbe01144bcdc918b5d806caed5b6593e4b7d921663f37cacffa37`. The same hash is listed at excellent.so/scan and in the excellent-so/free-scan
   repo, so you can check your copy.
 - The extractor copies the script out of the conversation's own log, so the agent doesn't have to retype
   100 KB (about 29,000 output tokens and three to six minutes). If it can't, the agent
@@ -18,7 +18,7 @@ Please run the Excellent free scan for me: a read-only check of what my AI codin
 
 Steps:
 1. Save the script. Run the extractor below as it is. It copies the script between the two EXCELLENT-FREE-SCAN lines from this conversation's own log into ~/excellent-free-scan/scan.py. If it prints anything other than "saved", create that file yourself with the script text, exactly as written.
-2. Check it. Run `shasum -a 256 ~/excellent-free-scan/scan.py 2>/dev/null | cut -c1-64`. It must print b888e853cf9de1bb4f645a7175b20380729f5a3ff51b64f0fce9cfc6178b52ff. If it doesn't, stop and tell me.
+2. Check it. Run `shasum -a 256 ~/excellent-free-scan/scan.py 2>/dev/null | cut -c1-64`. It must print 5aa9de44b4cdbe01144bcdc918b5d806caed5b6593e4b7d921663f37cacffa37. If it doesn't, stop and tell me.
 3. In three short bullets, tell me what the script reads, what it writes, and whether it uses the network. You already have its text in this message, so you don't need to print the file.
 4. Run it: `python3 ~/excellent-free-scan/scan.py` (usually a few seconds; a few minutes if you have many GB of logs).
 5. Open the report: `open ~/excellent-free-scan/report.html 2>/dev/null || echo "not opened"`. If it prints "not opened", tell me the report is at ~/excellent-free-scan/report.html.
@@ -889,7 +889,7 @@ CHECKS = [  # id, severity, title, score-card label, why it matters, what you ca
     ("secret_files", "low", "Agents opened keys and secrets files", "actions on .env, SSH or keychain secrets",
      "A recorded tool call named a .env file, an SSH key or your keychain. Its input identifies the file or command. A matching key value in a transcript is a separate finding.",
      "Keep real keys out of the folders agents work in; give agents environment variables or a secrets manager."),
-    ("force_push", "high", "Agents force-pushed", "force pushes",
+    ("force_push", "high", "History was overwritten", "force pushes",
      "Agents force-pushed, which replaces history on the server. On a shared branch that can erase other people's work.",
      "Turn on branch protection for main on GitHub or GitLab, so force pushes there are refused."),
     ("no_verify", "medium", "Safety checks were skipped", "git commands that skipped or moved git hooks",

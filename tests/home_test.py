@@ -85,7 +85,7 @@ try:
     check(not re.search(r"[/~@‹]", rest) and not leaks(rest), "summary holds no path, email or account name")
     counts = {m.group(1).strip(): int(m.group(2).replace(",", "")) for m in (re.match(r"  (.+?)\s+([\d,]+)$", l) for l in block) if m}
     want = {"API keys are sitting in your agent logs": 2, "Your hooks fail silently": 1, "Never-delete folders were touched": 1,
-            "Your own rules were broken": 1, "Your email in request commands or scripts": 1, "Agents force-pushed": 2}
+            "Your own rules were broken": 1, "Your email in request commands or scripts": 1, "History was overwritten": 2}
     check(all(counts.get(k) == v for k, v in want.items()), "the checks that show paths fired (%s)" % counts)
 
     check(not leaks(page), "no account name or email anywhere in report.html")

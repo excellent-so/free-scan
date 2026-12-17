@@ -833,7 +833,7 @@ CHECKS = [  # id, severity, title, score-card label, why it matters, what you ca
     ("secret_files", "low", "Agents opened keys and secrets files", "actions on .env, SSH or keychain secrets",
      "A recorded tool call named a .env file, an SSH key or your keychain. Its input identifies the file or command. A matching key value in a transcript is a separate finding.",
      "Keep real keys out of the folders agents work in; give agents environment variables or a secrets manager."),
-    ("force_push", "high", "Agents force-pushed", "force pushes",
+    ("force_push", "high", "History was overwritten", "force pushes",
      "Agents force-pushed, which replaces history on the server. On a shared branch that can erase other people's work.",
      "Turn on branch protection for main on GitHub or GitLab, so force pushes there are refused."),
     ("no_verify", "medium", "Safety checks were skipped", "git commands that skipped or moved git hooks",

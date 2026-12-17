@@ -168,7 +168,7 @@
       "index": 4,
       "id": "force_push",
       "severity": "high",
-      "title": "Agents force-pushed",
+      "title": "History was overwritten",
       "label": "force pushes",
       "label_one": "force push"
     },
