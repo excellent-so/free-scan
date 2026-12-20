@@ -11,6 +11,7 @@ This repository holds the script and the prompt, so you can read both before you
 - `PROMPT.md`: the prompt. It holds `scan.py` unchanged, its SHA-256 and a short extractor.
 - `build_prompt.py`: builds `PROMPT.md` from `scan.py`.
 - `share-format.json`: the share link's format (v1), with worked examples; `build_share_format.py` regenerates it.
+- `skills/excellent-free-scan/`: the same scan as an agent skill (`SKILL.md` and an exact copy of `scan.py`).
 - `SHA256SUMS`: the SHA-256 of `scan.py` and `PROMPT.md`.
 - `tests/`: tests that run in a fake home folder.
 
@@ -22,6 +23,15 @@ Run from the repository root with Python 3.9 or later. The scanner uses only the
 python3 scan.py
 python3 scan.py --email you@example.com
 ```
+
+As an agent skill, for Claude Code, Codex, Cursor and other agents that read `SKILL.md`:
+
+```sh
+npx skills add excellent-so/free-scan
+```
+
+Then ask your agent to "run the Excellent free scan". The skill copies its `scan.py`, checks the SHA-256 and follows
+the same steps and limits as the prompt.
 
 To use an agent, copy the text in the box in [`PROMPT.md`](PROMPT.md) and paste it into Claude Code or Codex.
 The [web scan page](https://excellent.so/scan) also offers a prompt with a shell fallback.
@@ -146,6 +156,7 @@ git diff --exit-code PROMPT.md && echo "PROMPT.md is unchanged"
 python3 tests/extractor_test.py
 python3 tests/home_test.py
 python3 tests/plural_test.py
+python3 tests/skill_test.py
 ```
 
 `extractor_test.py` checks that the extractor copies `scan.py` byte for byte out of a Claude Code log and a Codex log
