@@ -9,7 +9,7 @@ This repository holds the script and the prompt, so you can read both before you
 
 - `scan.py`: the script. Python 3.9 or later, standard library only.
 - `PROMPT.md`: the prompt. It holds `scan.py` unchanged, its SHA-256 and a short extractor.
-- `build_prompt.py`: builds `PROMPT.md` from `scan.py`.
+- `build_prompt.py`: builds `PROMPT.md` and the skill from `scan.py`.
 - `share-format.json`: the share link's format (v1), with worked examples; `build_share_format.py` regenerates it.
 - `skills/excellent-free-scan/`: the same scan as an agent skill (`SKILL.md` and an exact copy of `scan.py`).
 - `SHA256SUMS`: the SHA-256 of `scan.py` and `PROMPT.md`.
